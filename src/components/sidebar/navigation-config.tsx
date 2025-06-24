@@ -303,10 +303,10 @@ const categories: NavigationCategory[] = [
 				href: "/docs/guia-video/videos",
 				icon: <ListVideo className="h-4 w-4" />,
 				children: [
-					{ title: "Introdução", href: "/docs/guia-video/videos/introduction" },
+					{ title: "O que é o Eccox APT?", href: "/docs/guia-video/videos/introducao" },
 					{
 						title: "Navegação na Interface",
-						href: "/docs/guia-video/videos/navigation",
+						href: "/docs/guia-video/videos/navegacao",
 					},
 					{
 						title: "Gerenciamento de Containers",
@@ -314,13 +314,13 @@ const categories: NavigationCategory[] = [
 					},
 					{
 						title: "Configuração e Segurança",
-						href: "/docs/guia-video/videos/configuration-security",
+						href: "/docs/guia-video/videos/configuracao-seguranca",
 					},
 					{
 						title: "Administração e Traces",
-						href: "/docs/guia-video/videos/administration-traces",
+						href: "/docs/guia-video/videos/rastreamento-administracao",
 					},
-					{ title: "Casos de uso", href: "/docs/guia-video/videos/case-studies" },
+					{ title: "Casos de uso", href: "/docs/guia-video/videos/estudos-de-caso" },
 				],
 			},
 			{

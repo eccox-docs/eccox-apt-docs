@@ -2,9 +2,15 @@
 
 import React, { useState, useEffect } from "react";
 import { Play, X, ImageIcon } from "lucide-react";
-import { Dialog, DialogTrigger, DialogContent, DialogOverlay, DialogClose, DialogTitle } from "@radix-ui/react-dialog";
+import { Dialog, DialogContent, DialogOverlay, DialogClose, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import clsx from "clsx";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "./ui/tooltip";
 
 interface MdxVideoPlayerProps {
   videoUrl: string;
@@ -16,7 +22,7 @@ const getYouTubeEmbedUrl = (url: string) => {
   const regExp = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=|embed\/|v\/|)([\w-]{11})(?:(?:\?|&)([^&#]+))?/;
   const match = url.match(regExp);
   if (match && match[1]) {
-    return `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0`;
+    return `https://www.youtube.com/embed/$${match[1]}?autoplay=1&rel=0`;
   }
   return null;
 };
@@ -27,11 +33,11 @@ const getYouTubeThumbnailUrls = (url: string) => {
   if (match && match[1]) {
     const videoId = match[1];
     return [
-      `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
-      `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
-      `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`,
-      `https://img.youtube.com/vi/${videoId}/sddefault.jpg`,
-      `https://img.youtube.com/vi/${videoId}/default.jpg`
+      `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
+      `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+      `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
+      `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`,
+      `https://i.ytimg.com/vi/${videoId}/default.jpg`
     ];
   }
   return [];
@@ -60,7 +66,7 @@ export function MdxVideoPlayer({ videoUrl, title, description }: MdxVideoPlayerP
           <h3 className="font-semibold">URL de Vídeo Inválida</h3>
         </div>
         <p className="mt-2 text-sm">
-          A URL fornecida &quot;{videoUrl}&quot; não é um formato de vídeo suportado.
+          A URL fornecida "{videoUrl}" não é um formato de vídeo suportado.
           Atualmente, apenas URLs do YouTube são suportadas.
         </p>
       </div>
@@ -129,7 +135,7 @@ export function MdxVideoPlayer({ videoUrl, title, description }: MdxVideoPlayerP
                 </div>
               </div>
 
-              {/* Duração do vídeo (placeholder - pode ser implementado com API do YouTube) */}
+              {/* Duração do vídeo (placeholder) */}
               <div className="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-1 rounded">
                 HD
               </div>
@@ -137,26 +143,24 @@ export function MdxVideoPlayer({ videoUrl, title, description }: MdxVideoPlayerP
 
             {/* Informações do vídeo */}
             {(title || description) && (
-              <div className="mt-3 px-1 relative group">
-                <div className="pointer-events-none group-hover:pointer-events-auto absolute bottom-full left-0 z-50 mt-2 w-72 rounded-xl bg-white dark:bg-gray-900 shadow-lg p-4 border border-gray-200 dark:border-gray-700 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
-                  {title && (
-                    <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-1">
-                      {title}
-                    </h3>
-                  )}
-                  {description && (
-                    <p className="text-sm text-gray-700 dark:text-gray-300">
-                      {description}
-                    </p>
-                  )}
-                </div>
-
-                {/* Ainda mostra o título "resumido" fora do hover */}
+              <div className="mt-3 px-1 space-y-1">
                 {title && (
-                  <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-base line-clamp-2 mb-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors duration-200">
-                    {title}
-                  </h3>
+                  <TooltipProvider delayDuration={150}>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-base line-clamp-2 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors duration-200 cursor-help">
+                          {title}
+                        </h3>
+                      </TooltipTrigger>
+                      {description && (
+                        <TooltipContent className="max-w-xs p-2" side="bottom" align="start">
+                          <p className="text-sm font-normal">{description}</p>
+                        </TooltipContent>
+                      )}
+                    </Tooltip>
+                  </TooltipProvider>
                 )}
+
                 {description && (
                   <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 leading-relaxed">
                     {description}
@@ -169,23 +173,23 @@ export function MdxVideoPlayer({ videoUrl, title, description }: MdxVideoPlayerP
 
         <DialogOverlay className="fixed inset-0 bg-black/80 z-50 animate-in fade-in-0" />
         <DialogContent className={clsx(
-          "fixed z-50 grid w-[95vw] max-w-6xl p-0 shadow-2xl duration-200 bg-black rounded-xl overflow-hidden",
+          "fixed z-50 w-full max-w-4xl max-h-[80vh] p-0 bg-black rounded-xl shadow-2xl overflow-hidden",
+          "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
           "data-[state=open]:animate-in data-[state=closed]:animate-out",
           "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
           "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
           "data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%]",
-          "data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]",
-          "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          "data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]"
         )}>
+
           <VisuallyHidden>
             <DialogTitle>{title || "Reprodutor de Vídeo"}</DialogTitle>
           </VisuallyHidden>
 
-          <div className="relative w-full aspect-video">
+          <div className="relative w-full" style={{ paddingTop: '56.25%' }}>
             <iframe
-              className="w-full h-full"
+              className="absolute top-0 left-0 w-full h-full"
               src={embedUrl}
-              frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
               title={title || "Reprodutor de Vídeo"}

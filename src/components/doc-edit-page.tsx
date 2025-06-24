@@ -1,5 +1,12 @@
 import { FilePenLine } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface EditPageProps {
   url: string;
@@ -7,16 +14,24 @@ interface EditPageProps {
 
 export function EditPage({ url }: EditPageProps) {
   return (
-    <div className="flex justify-center items-center sm:justify-start">
-      <Link
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 flex items-center"
-      >
-        <FilePenLine size={16} className="inline-block mr-2" />
-        <span className="whitespace-nowrap">Editar esta página</span>
-      </Link>
-    </div>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="ghost" size="icon" asChild>
+            <Link
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Editar esta página no GitHub"
+            >
+              <FilePenLine className="h-4 w-4 text-muted-foreground" />
+            </Link>
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>Editar esta página</p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 }

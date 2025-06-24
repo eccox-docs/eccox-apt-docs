@@ -38,10 +38,12 @@ export default async function DocPage({ params }: any) {
 					<div className="max-w-4xl mx-auto">
 						<div className="flex justify-between items-center mb-4">
 							<div className="flex flex-col">
-								<h1 className="text-3xl font-bold tracking-tight mb-1">
+
+								<h1 className="text-2xl font-bold tracking-tight mb-1 md:text-3xl">
 									{data.title}
 								</h1>
-								<p className="text-muted-foreground font-semibold">
+
+								<p className="text-base text-muted-foreground font-semibold md:text-lg">
 									{data.description}
 								</p>
 							</div>

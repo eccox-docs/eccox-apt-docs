@@ -3,20 +3,18 @@ import Link from "next/link";
 import { MdxCallout } from "../mdx-callout";
 import { MdxImage } from "../mdx-image";
 import { MdxVideoPlayer } from "../mdx-video-player";
-import { VideoGrid, ResponsiveVideoGrid, VideoGridContainer } from "../mdx-video-grid";
+import { ResponsiveVideoGrid } from "../mdx-video-grid";
 
 export const baseComponents = {
 	Link,
 	MdxCallout,
 	MdxImage,
 	MdxVideoPlayer,
-	VideoGrid,
 	ResponsiveVideoGrid,
-	VideoGridContainer,
 	h1: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
 		<h1
 			className={cn(
-				"mt-2 scroll-m-20 text-4xl font-bold tracking-tight",
+				"mt-2 scroll-m-20 text-3xl font-bold tracking-tight md:text-4xl",
 				className,
 			)}
 			{...props}
@@ -25,7 +23,7 @@ export const baseComponents = {
 	h2: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
 		<h2
 			className={cn(
-				"mt-10 scroll-m-20 border-b pb-1 text-3xl font-semibold tracking-tight first:mt-0",
+				"mt-10 scroll-m-20 border-b pb-1 text-2xl font-semibold tracking-tight first:mt-0 md:text-3xl",
 				className,
 			)}
 			{...props}
@@ -34,7 +32,7 @@ export const baseComponents = {
 	h3: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
 		<h3
 			className={cn(
-				"mt-8 scroll-m-20 text-2xl font-semibold tracking-tight",
+				"mt-8 scroll-m-20 text-xl font-semibold tracking-tight md:text-2xl",
 				className,
 			)}
 			{...props}
@@ -43,7 +41,7 @@ export const baseComponents = {
 	h4: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
 		<h4
 			className={cn(
-				"mt-8 scroll-m-20 text-xl font-semibold tracking-tight",
+				"mt-8 scroll-m-20 text-lg font-semibold tracking-tight md:text-xl",
 				className,
 			)}
 			{...props}
@@ -51,7 +49,10 @@ export const baseComponents = {
 	),
 	p: ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
 		<p
-			className={cn("leading-7 [&:not(:first-child)]:mt-6", className)}
+			className={cn(
+				"leading-7 text-base md:text-lg md:leading-8 [&:not(:first-child)]:mt-6", 
+        className,
+			)}
 			{...props}
 		/>
 	),
