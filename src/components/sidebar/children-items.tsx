@@ -43,19 +43,21 @@ export function ChildrenItems({
 							handleClick,
 							<div
 								className={cn(
-									"w-full justify-start pl-6 cursor-pointer py-2 px-3 rounded-md",
+									"w-full justify-start cursor-pointer py-2 px-3 rounded-md",
 									isActive(child.href)
 										? "bg-primary/10 text-primary hover:bg-primary/15 text-sm"
 										: "hover:bg-primary/5 hover:text-primary text-sm font-normal",
 								)}
 							>
-								<div className="flex items-center w-full">
-									{child.title}
+								<div className="flex items-start w-full">
+									<span className="flex-1 break-words whitespace-normal max-w-[calc(100%-3rem)]">
+										{child.title}
+									</span>
 									{(child.children?.length ?? 0) > 0 && (
 										<ChevronDown
 											size={16}
 											className={cn(
-												"h-4 w-4 transition-transform ml-auto text-muted-foreground",
+												"h-4 w-4 transition-transform ml-auto flex-shrink-0 text-muted-foreground",
 												expandedItems.includes(child.href) ? "rotate-180" : "",
 											)}
 										/>

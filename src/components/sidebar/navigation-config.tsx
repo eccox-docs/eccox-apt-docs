@@ -1,54 +1,54 @@
 import type { NavigationCategory } from "./types";
 
 import {
+	Blocks,
 	BookMarked,
 	BookOpen,
+	Box,
 	Boxes,
 	Code,
 	Combine,
+	Component,
 	Database,
 	FileText,
+	Flag,
 	Footprints,
 	GraduationCap,
 	Hand,
+	HardHat,
 	Home,
+	Info,
 	Laptop,
 	ListTodo,
 	ListVideo,
 	PenTool,
+	Puzzle,
+	Rocket,
 	Server,
 	Settings,
 	Shield,
 	TvMinimalPlay,
 	Video,
+	Workflow,
 } from "lucide-react";
 
 /**
- * Definição das categorias e suas seções para a navegação
- * Cada categoria possui um ID, título, link (href), ícone e seções
- * As seções podem ter filhos que podem ser expandidos para mostrar mais opções
- * exemplos da estrutura de navegação
- * categories > sections > children > children
+ * Definição da navegação do site.
+ * A propriedade 'href' deve corresponder exatamente à estrutura de pastas
+ * em 'src/app/docs/content/' para que o roteamento funcione.
  */
 
 const categories: NavigationCategory[] = [
+	// Categoria 1: Home - Ponto de partida
 	{
-		id: "home",
-		title: "Início",
-		href: "/",
+		id: 'home',
+		title: 'Início',
+		href: '/',
 		icon: <Home className="h-4 w-4" />,
-		sections: [], // Home não possui seções específicas
-	},
-	// Categoria de manuais
-	{
-		id: "manuais",
-		title: "Guia de Utilização",
-		href: "/docs/manual",
-		icon: <BookOpen className="h-4 w-4" />,
 		sections: [
 			{
-				title: "Bem-vindo",
-				href: "/docs/manual",
+				title: 'Bem-vindo ao APT',
+				href: '/docs/home/welcome',
 				icon: (
 					<Hand
 						className="h-4 w-4"
@@ -57,331 +57,351 @@ const categories: NavigationCategory[] = [
 				),
 			},
 			{
-				title: "Acesso e Navegação",
-				href: "/docs/acesso",
+				title: 'Novidades',
+				href: '/docs/home/new-features',
+				icon: <Flag className="h-4 w-4" />,
+			},
+			{
+				title: 'Registro de Alterações',
+				href: '/docs/home/changelog',
+				icon: <FileText className="h-4 w-4" />,
+			},
+		],
+	},
+	// Categoria 2: Guias Práticos - Focado em "Como fazer" (texto)
+	{
+		id: "guides",
+		title: "Guia de Uso",
+		href: "/docs/guides/welcome",
+		icon: <BookOpen className="h-4 w-4" />,
+		sections: [
+			// {
+			// 	title: "Bem-vindo",
+			// 	href: "/docs/guides/welcome",
+			// 	icon: (
+			// 		<Hand
+			// 			className="h-4 w-4"
+			// 			style={{ transform: "rotate(-40deg) scaleX(-1)" }}
+			// 		/>
+			// 	),
+			// },
+			{
+				title: 'Navegação e Acessos',
+				href: '/docs/guides/01-navigation-access',
 				icon: <Laptop className="h-4 w-4" />,
 				children: [
 					{
-						title: "Login",
-						href: "/docs/manual/acesso/login",
+						title: 'Acesso e Login',
+						href: '/docs/guides/01-navigation-access/0101-access-login',
 					},
-					{ title: "Navegação Web", href: "/docs/manual/acesso/navegacao" },
+					{ title: 'Navegação Web', href: '/docs/guides/01-navigation-access/0102-interface-navigation' },
 				],
 			},
 			{
-				title: "Criação de Container",
-				href: "/docs/container-criacao",
-				icon: <Boxes className="h-4 w-4" />,
+				title: 'Gerenciando Container',
+				href: '/docs/guides/02-managing-containers',
+				icon: <Box className="h-4 w-4" />,
 				children: [
 					{
-						title: "Criar Container",
-						href: "/docs/manual/container-criacao/criacao",
+						title: 'Criar um Novo Container',
+						href: '/docs/guides/02-container-management/0201-create-container',
 					},
 					{
-						title: "Criar Plano de Teste",
-						href: "/docs/manual/container-criacao/plano",
-					},
-				],
-			},
-			{
-				title: "Lista de Containers",
-				href: "/docs/container-lista",
-				icon: <ListTodo className="h-4 w-4" />,
-				children: [
-					{
-						title: "Visualizar e Editar",
-						href: "/docs/manual/container-lista/editar",
+						title: 'Navegar e Editar',
+						href: '/docs/guides/02-container-management/0202-browse-edit-containers',
 					},
 					{
-						title: "Ações em Containers",
-						href: "/docs/manual/container-lista/acoes",
+						title: 'Ações no Container',
+						href: '/docs/guides/02-container-management/0203-container-actions',
 					},
 					{
-						title: "Duplicar",
-						href: "/docs/manual/container-lista/duplicar",
-					},
-					{
-						title: "Remover",
-						href: "/docs/manual/container-lista/remover",
-					},
-					{
-						title: "Ativar com Erro",
-						href: "/docs/manual/container-lista/ativar-erro",
+						title: 'Duplicar e Remover',
+						href: '/docs/guides/02-container-management/0204-duplicate-remove',
 					},
 				],
 			},
 			{
-				title: "Gerenciar Componentes",
-				href: "/docs/componentes",
-				icon: <Database className="h-4 w-4" />,
+				title: 'Gerenciar Componentes',
+				href: '/docs/guides/03-component-management',
+				icon: <Blocks className="h-4 w-4" />,
 				children: [
 					{
-						title: "Adicionar Componentes",
-						href: "/docs/manual/componentes/adicionar",
+						title: 'Adicionar Componentes',
+						href: '/docs/guides/03-component-management/0301-add-components',
 					},
 					{
-						title: "Serviços Buscadores",
-						href: "/docs/manual/componentes/buscadores",
+						title: 'Serviços Buscadores',
+						href: '/docs/guides/03-component-management/0302-search-services',
 						children: [
-							{
-								title: "Preparar Buscadores",
-								href: "/docs/manual/componentes/buscadores/preparacao-conteineres",
-							},
-							{
-								title: "SCSM Discovery",
-								href: "/docs/manual/componentes/buscadores/scsm-discovery",
-							},
-							{
-								title: "Library",
-								href: "/docs/manual/componentes/buscadores/library",
-							},
-							{
-								title: "Transaction",
-								href: "/docs/manual/componentes/buscadores/transaction",
-							},
-							{
-								title: "Programs",
-								href: "/docs/manual/componentes/buscadores/programs",
-							},
-							{
-								title: "Tables",
-								href: "/docs/manual/componentes/buscadores/tables",
-							},
-							{
-								title: "Jobs",
-								href: "/docs/manual/componentes/buscadores/jobs",
-							},
-							{
-								title: "DLI/DB",
-								href: "/docs/manual/componentes/buscadores/dli-db",
-							},
-							{
-								title: "Typing",
-								href: "/docs/manual/componentes/buscadores/typing",
-							},
-							{
-								title: "GIT",
-								href: "/docs/manual/componentes/buscadores/git",
-							},
-							{
-								title: "Typing for BDN FILE",
-								href: "/docs/manual/componentes/buscadores/bdn-file",
-							},
+							{ title: 'Descoberta de SCM', href: '/docs/guides/03-component-management/0302-search-services/030201-scm-discovery' },
+							{ title: 'Biblioteca de Serviços', href: '/docs/guides/03-component-management/0302-search-services/030202-library' },
 						],
 					},
 					{
-						title: "Selecionar Componentes",
-						href: "/docs/manual/componentes/selecionar",
+						title: 'Selecionar e Reprocessar',
+						href: '/docs/guides/03-component-management/0303-select-reprocess',
 					},
 					{
-						title: "Reprocessar Serviços",
-						href: "/docs/manual/componentes/reprocessar",
+						title: 'Exportar Logs',
+						href: '/docs/guides/03-component-management/0304-export-logs',
 					},
-					{ title: "Exportar Logs", href: "/docs/manual/componentes/logs" },
 				],
 			},
 			{
-				title: "Gerenciar Containers",
-				href: "/docs/container-gerenciar",
-				icon: <Combine className="h-4 w-4" />,
+				title: 'Técnicas Avançadas',
+				href: '/docs/guides/04-advanced-techniques',
+				icon: <Workflow className="h-4 w-4" />,
 				children: [
 					{
-						title: "Ações em Componentes",
-						href: "/docs/manual/container-gerenciar/acoes",
+						title: 'Executar Processamento',
+						href: '/docs/guides/04-advanced-techniques/0401-execute-processing',
 					},
 					{
-						title: "Carga Inicial",
-						href: "/docs/manual/container-gerenciar/carga-inicial",
+						title: 'Carga Inicial',
+						href: '/docs/guides/04-advanced-techniques/0402-initial-load',
 					},
 					{
-						title: "Executar Processamento",
-						href: "/docs/manual/container-gerenciar/processamento",
+						title: 'Critério de Redução',
+						href: '/docs/guides/04-advanced-techniques/0403-reduction-criteria',
 					},
 					{
-						title: "Identificar Clonados",
-						href: "/docs/manual/container-gerenciar/identificar",
+						title: 'Snapshots',
+						href: '/docs/guides/04-advanced-techniques/0404-snapshots',
 					},
 					{
-						title: "Critério de Redução",
-						href: "/docs/manual/container-gerenciar/reducao",
+						title: 'Data Mover',
+						href: '/docs/guides/04-advanced-techniques/0405-data-mover',
 					},
 					{
-						title: "Alter Table - Adicionar",
-						href: "/docs/manual/container-gerenciar/alter-add",
-					},
-					{
-						title: "Alter Table - Remover",
-						href: "/docs/manual/container-gerenciar/alter-remove",
-					},
-					{
-						title: "Ver Logs",
-						href: "/docs/manual/container-gerenciar/logs",
-					},
-					{
-						title: "Identificador Único",
-						href: "/docs/manual/container-gerenciar/unique-id",
-					},
-					{
-						title: "Snapshots",
-						href: "/docs/manual/container-gerenciar/snapshots",
-					},
-					{
-						title: "Mover Dados",
-						href: "/docs/manual/container-gerenciar/data-mover",
+						title: 'Alter Table',
+						href: '/docs/guides/04-advanced-techniques/0406-alter-table',
 					},
 				],
 			},
 			{
-				title: "Configuração",
-				href: "/docs/configuracao",
+				title: 'Configurações',
+				href: '/docs/guides/05-settings',
 				icon: <Settings className="h-4 w-4" />,
 				children: [
 					{
-						title: "Regras de Identificação",
-						href: "/docs/manual/configuracao/regras",
+						title: 'Regras de Identificação',
+						href: '/docs/guides/05-settings/0501-identifier-rules',
 					},
-					{ title: "Aplicações", href: "/docs/manual/configuracao/aplicacoes" },
-					{ title: "Alertas", href: "/docs/manual/configuracao/alertas" },
+					{
+						title: 'Aplicações',
+						href: '/docs/guides/05-settings/0502-applications',
+					},
+					{ title: 'Alertas', href: '/docs/guides/05-settings/0503-alerts' },
 				],
 			},
 			{
-				title: "Segurança",
-				href: "/docs/seguranca",
+				title: 'Segurança',
+				href: '/docs/guides/06-security',
 				icon: <Shield className="h-4 w-4" />,
 				children: [
-					{ title: "Perfis", href: "/docs/manual/seguranca/perfis" },
-					{ title: "Usuários", href: "/docs/manual/seguranca/usuarios" },
-				],
-			},
-			{
-				title: "Administração",
-				href: "/docs/admin",
-				icon: <Server className="h-4 w-4" />,
-				children: [
 					{
-						title: "Identificadores Ativos",
-						href: "/docs/manual/administracao/identificadores",
+						title: 'Perfis de Acesso',
+						href: '/docs/guides/06-security/0601-access-profiles',
 					},
 					{
-						title: "Relatórios",
-						href: "/docs/manual/administracao/relatorios",
+						title: 'Gerenciar Usuários',
+						href: '/docs/guides/06-security/0602-user-management',
 					},
-					{ title: "Dashboard", href: "/docs/manual/administracao/dashboard" },
 				],
 			},
 			{
-				title: "Traces",
-				href: "/docs/traces",
-				icon: <Footprints className="h-4 w-4" />,
+				title: 'Admin e Diagnóstico',
+				href: '/docs/guides/07-admin-diagnostics',
+				icon: <HardHat className="h-4 w-4" />,
 				children: [
-					{ title: "CICS Trace", href: "/docs/manual/traces/cics" },
-					{ title: "IMS Trace", href: "/docs/manual/traces/ims" },
+					{
+						title: 'Dashboard',
+						href: '/docs/guides/07-admin-diagnostics/0701-dashboard',
+					},
+					{
+						title: 'Relatórios de Utilização',
+						href: '/docs/guides/07-admin-diagnostics/0702-utilization-reports',
+					},
+					{
+						title: 'Identificadores Ativos',
+						href: '/docs/guides/07-admin-diagnostics/0703-active-identifiers',
+					},
+					{
+						title: 'CICS e IMS Traces',
+						href: '/docs/guides/07-admin-diagnostics/0704-traces-overview',
+					},
 				],
 			},
 			{
-				title: "MQ para z/OS",
-				href: "/docs/mq",
+				title: 'Recursos Específicos',
+				href: '/docs/guides/08-specific-features',
+				icon: <Component className="h-4 w-4" />,
+				children: [
+					{
+						title: 'Uso com Filas MQ',
+						href: '/docs/guides/08-specific-features/0801-mq-queues',
+					},
+					{
+						title: 'Uso com DDF (Edge)',
+						href: '/docs/guides/08-specific-features/0802-ddf-edge-connect',
+					},
+				],
+			},
+
+		],
+	},
+	// Categoria 3: Vídeos
+	{
+		id: 'videos',
+		title: 'Vídeos',
+		href: '/docs/videos/guide-video',
+		icon: <TvMinimalPlay className="h-4 w-4" />,
+		sections: [
+			{
+				title: 'Primeiros Passos',
+				href: '/docs/videos/01-getting-started',
+				icon: <GraduationCap className="h-4 w-4" />,
+				children: [
+					{
+						title: 'O que é o APT?',
+						href: '/docs/videos/01-getting-started/0101-what-is-apt',
+					},
+					{
+						title: 'Tour Rápido pela Interface',
+						href: '/docs/videos/01-getting-started/0102-quick-tour',
+					},
+					{
+						title: 'Seu Primeiro Container em 5 Minutos',
+						href: '/docs/videos/01-getting-started/0103-first-container-in-5-minutes',
+					},
+				],
+			},
+			{
+				title: 'Gerenciando Container',
+				href: '/docs/videos/02-feature-tutorials/0201-container-management',
+				icon: <Box className="h-4 w-4" />,
+				children: [
+					{
+						title: 'Criando um Plano de Teste',
+						href: '/docs/videos/02-feature-tutorials/0201-container-management/020101-creating-test-plan',
+					},
+					{
+						title: 'Duplicando um Container',
+						href: '/docs/videos/02-feature-tutorials/0201-container-management/020102-duplicating-container',
+					},
+					{
+						title: 'Limpando com a Lixeira',
+						href: '/docs/videos/02-feature-tutorials/0201-container-management/020103-cleaning-with-recycle-bin',
+					},
+				],
+			},
+			{
+				title: 'Gerenciar Componentes',
+				href: '/docs/videos/02-feature-tutorials/0202-component-management',
+				icon: <Blocks className="h-4 w-4" />,
+				children: [
+					{
+						title: 'Adicionar Componentes via Biblioteca',
+						href: '/docs/videos/02-feature-tutorials/0202-component-management/020201-add-components-via-library',
+					},
+					{
+						title: 'Usando Buscadores de Transação/Programa',
+						href: '/docs/videos/02-feature-tutorials/0202-component-management/020202-using-transaction-program-finders',
+					},
+					{
+						title: 'Integração com Descoberta SCM',
+						href: '/docs/videos/02-feature-tutorials/0202-component-management/020203-scm-discovery-integration',
+					},
+					{
+						title: 'Lidando com Divergências de Origem',
+						href: '/docs/videos/02-feature-tutorials/0202-component-management/020204-handling-origin-divergences',
+					},
+				],
+			},
+			{
+				title: 'Técnicas Avançadas',
+				href: '/docs/videos/02-feature-tutorials/0203-advanced-techniques',
+				icon: <Workflow className="h-4 w-4" />,
+				children: [
+					{
+						title: 'Usando Snapshots',
+						href: '/docs/videos/02-feature-tutorials/0203-advanced-techniques/020301-using-snapshots',
+					},
+					{
+						title: 'Aplicando Critérios de Redução',
+						href: '/docs/videos/02-feature-tutorials/0203-advanced-techniques/020302-applying-reduction-criteria',
+					},
+					{
+						title: 'Uso Seguro do Alter Table',
+						href: '/docs/videos/02-feature-tutorials/0203-advanced-techniques/020303-secure-alter-table-usage',
+					},
+					{
+						title: 'Rastreamento CICS/IMS',
+						href: '/docs/videos/02-feature-tutorials/0203-advanced-techniques/020304-cics-ims-tracing',
+					},
+				],
+			},
+			{
+				title: 'Estudos de Caso',
+				href: '/docs/videos/03-case-studies',
 				icon: <FileText className="h-4 w-4" />,
 				children: [
 					{
-						title: "Uso em Filas IBM MQ",
-						href: "/docs/manual/mq/uso",
+						title: 'Resolvendo Desafios de Testes Integrados',
+						href: '/docs/videos/03-case-studies/0301-solving-integrated-testing-challenges',
+					},
+					{
+						title: 'Depoimento de Cliente',
+						href: '/docs/videos/03-case-studies/0302-customer-testimonial',
+					},
+					{
+						title: 'Integrando APT com DevOps CI/CD',
+						href: '/docs/videos/03-case-studies/0303-integrating-apt-with-devops-ci-cd',
+					},
+				],
+			},
+			{
+				title: 'Arquitetura e Conceitos',
+				href: '/docs/videos/04-deep-dives',
+				icon: <Puzzle className="h-4 w-4" />,
+				children: [
+					{
+						title: 'Arquitetura do APT Clone',
+						href: '/docs/videos/04-deep-dives/0401-apt-clone-architecture',
+					},
+					{
+						title: 'Entendendo Identificadores Únicos',
+						href: '/docs/videos/04-deep-dives/0402-understanding-unique-identifiers',
+					},
+					{
+						title: 'Perfis de Segurança e Permissões',
+						href: '/docs/videos/04-deep-dives/0403-security-profiles-and-permissions',
+					},
+				],
+			},
+			{
+				title: 'Institucional',
+				href: '/docs/videos/05-institutional',
+				icon: <Info className="h-4 w-4" />,
+				children: [
+					{
+						title: 'Entrevista com o CEO',
+						href: '/docs/videos/05-institutional/0501-ceo-interview',
+					},
+					{
+						title: 'Webinar de Lançamento da Nova Versão',
+						href: '/docs/videos/05-institutional/0502-webinar-new-version-release',
+					},
+					{
+						title: 'Eccox em Eventos',
+						href: '/docs/videos/05-institutional/0503-eccox-at-events',
 					},
 				],
 			},
 		],
 	},
-	// Categoria de vídeos
-	{
-		id: "guia-video",
-		title: "Guia em Vídeo",
-		href: "/docs/guia-video",
-		icon: <TvMinimalPlay className="h-4 w-4" />,
-		sections: [
-				{
-				title: "Biblioteca de Vídeos",
-				href: "/docs/guia-video/videos",
-				icon: <ListVideo className="h-4 w-4" />,
-				children: [
-					{ title: "O que é o Eccox APT?", href: "/docs/guia-video/videos/introducao" },
-					{
-						title: "Navegação na Interface",
-						href: "/docs/guia-video/videos/navegacao",
-					},
-					{
-						title: "Gerenciamento de Containers",
-						href: "/docs/guia-video/videos/containers",
-					},
-					{
-						title: "Configuração e Segurança",
-						href: "/docs/guia-video/videos/configuracao-seguranca",
-					},
-					{
-						title: "Administração e Traces",
-						href: "/docs/guia-video/videos/rastreamento-administracao",
-					},
-					{ title: "Casos de uso", href: "/docs/guia-video/videos/estudos-de-caso" },
-				],
-			},
-			{
-				title: "Fundamentos",
-				href: "/docs/guia-video/fundamentos",
-				icon: <BookMarked className="h-4 w-4" />,
-				children: [
-					{
-						title: "Conceitos básicos",
-						href: "/docs/guia-video/fundamentos/conceitos-basicos",
-					},
-					{
-						title: "Arquitetura",
-						href: "/docs/guia-video/fundamentos/arquitetura",
-					},
-					{
-						title: "Modelos de dados",
-						href: "/docs/guia-video/fundamentos/modelos-de-dados",
-					},
-				],
-			},
-			{
-				title: "Tutoriais",
-				href: "/docs/guia-video/tutoriais",
-				icon: <PenTool className="h-4 w-4" />,
-				children: [
-					{
-						title: "Projeto para iniciantes",
-						href: "/docs/guia-video/tutoriais/iniciantes",
-					},
-					{
-						title: "Aplicação intermediária",
-						href: "/docs/guia-video/tutoriais/intermediario",
-					},
-					{
-						title: "Projeto avançado",
-						href: "/docs/guia-video/tutoriais/avancado",
-					},
-				],
-			},
-			{
-				title: "Exercícios práticos",
-				href: "/docs/guia-video/exercicios",
-				icon: <Code className="h-4 w-4" />,
-				children: [
-					{
-						title: "Nível iniciante",
-						href: "/docs/guia-video/exercicios/beginner",
-					},
-					{
-						title: "Nível intermediário",
-						href: "/docs/guia-video/exercicios/intermediate",
-					},
-					{
-						title: "Nível avançado",
-						href: "/docs/guia-video/exercicios/advanced",
-					},
-				],
-			},
-		],
-	},
+
+	// Categoria 4: Conceitos
 ];
 
 export const navigationConfig = {

@@ -1,7 +1,9 @@
 import { cn } from "@/lib/utils";
 import { getPath } from "@/utils/get-path";
-import { BookOpen } from "lucide-react";
+import { BookOpen, BookOpenText } from "lucide-react";
 import { PiBookOpenUserBold } from "react-icons/pi";
+import { RiBook2Line } from "react-icons/ri";
+import { VscRepo } from "react-icons/vsc";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -83,8 +85,8 @@ export function LogoSection({
 					</div> */}
 					<div className="flex gap-1 items-center justify-center  ">
 					
-						<PiBookOpenUserBold 
-						 color=""
+						<VscRepo 
+						  className="text-foreground"
 						 />
 
 				    <span className="text-sm font-semibold">Docs</span>

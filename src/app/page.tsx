@@ -51,7 +51,7 @@ export default function Home() {
 							variant="outline"
 							className="bg-white dark:bg-blue-900 border-blue-200 dark:border-blue-700 text-blue-600 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-800"
 						>
-							<Link href="/docs/novidades">
+							<Link href="/docs/home/new-features">
 								<span>Ver Novidades</span>
 								<ArrowRight className="ml-2 h-4 w-4" />
 							</Link>
@@ -79,7 +79,7 @@ export default function Home() {
 									asChild
 									className="w-full text-white bg-blue-600 hover:bg-blue-700"
 								>
-									<Link href="/docs/registro-de-alteracoes">
+									<Link href="/docs/home/changelog">
 										<span>Ver Versões</span>
 										<ArrowRight className="ml-2 h-4 w-4" />
 									</Link>
@@ -103,7 +103,7 @@ export default function Home() {
 									todos os recursos do sistema APT.
 								</p>
 								<Button asChild variant="outline" className="w-full">
-									<Link href="/docs/manual">
+									<Link href="/docs/guides/welcome">
 										<span>Ver Guias</span>
 										<ArrowRight className="ml-2 h-4 w-4" />
 									</Link>

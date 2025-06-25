@@ -29,7 +29,7 @@ export function SectionItem({
 					)}
 					onClick={() => toggleExpanded(section.href)}
 				>
-					<div className="flex items-center">
+					<div className="flex items-center ">
 						{section.icon && <span className="mr-2">{section.icon}</span>}
 						<span>{section.title}</span>
 					</div>
