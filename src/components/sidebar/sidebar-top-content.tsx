@@ -1,3 +1,4 @@
+import { AIQuery } from "../ai-query";
 import { DocSearch } from "../doc-search";
 import { CategoryButton } from "./category-button";
 import { navigationConfig } from "./navigation-config";
@@ -15,7 +16,8 @@ export function SidebarTopContent({
 		<div className="px-4 pt-4 flex-shrink-0">
 			{/* Barra de pesquisa */}
 			<div className="flex items-center mb-4">
-				<DocSearch />
+				{/* <DocSearch /> */}
+				<AIQuery /> 
 			</div>
 
 			{/* Categorias de navegação */}
